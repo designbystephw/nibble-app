@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* Nibble — One Year inspired palette */
+  /* Backgrounds: offwhite / light grey */
+  --color-cream: #E8E6E3;
+  --color-cream-dark: #DDDBD7;
+  --color-warm-white: #F0EEEB;
+
+  /* Accent — deep indigo (like One Year's blue) */
+  --color-indigo: #2B2BB0;
+  --color-indigo-light: #DDDCF5;
+  --color-indigo-muted: #8888C8;
+
+  /* Pastels — muted, grey-tinted */
+  --color-lilac: #C8C5D8;
+  --color-lilac-light: #E8E6F2;
+  --color-sage: #B5C4B4;
+  --color-sage-light: #D8E2D7;
+  --color-peach: #DCCABC;
+  --color-peach-light: #EDE4DB;
+  --color-blush: #D8BCBC;
+  --color-blush-light: #EDE2E2;
+
+  /* Bold accents */
+  --color-cobalt: #2B2BB0;
+  --color-terracotta: #A0522D;
+  --color-forest: #2D6A4F;
+
+  /* Traffic lights */
+  --color-safe: #5B9A5B;
+  --color-caution: #C4A03A;
+  --color-danger: #B85454;
+
+  /* Neutrals — WCAG AA compliant on cream/warm-white */
+  --color-text-primary: #2A2A2A;
+  --color-text-secondary: #4A4845;
+  --color-text-muted: #5C5856;
+  --color-border: #D5D2CE;
+
+  /* Fonts */
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+  --font-sans: 'DM Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    min-height: 100vh;
+    min-width: 320px;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+/* Dot grid background — like grid paper */
+.dot-grid {
+  background-image: radial-gradient(circle, var(--color-indigo-muted) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Soft shadows — more blur, less opacity */
+.shadow-soft {
+  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-soft-lg {
+  box-shadow: 0 8px 40px -4px rgba(0, 0, 0, 0.08);
+}
+
+/* Animations */
+@keyframes gentle-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes leaf-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out forwards;
+}
+
+.animate-grow-in {
+  animation: grow-in 0.4s ease-out forwards;
+}
+
+.animate-leaf-sway {
+  animation: leaf-sway 3s ease-in-out infinite;
+}
+
+/* Stroke colours for SVG confidence ring */
+.stroke-safe { stroke: var(--color-safe); }
+.stroke-caution { stroke: var(--color-caution); }
+.stroke-danger { stroke: var(--color-danger); }
